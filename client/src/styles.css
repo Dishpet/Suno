@@ -1,0 +1,163 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0c0f17;
+  color: #f5f6fa;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: 100vh;
+  background: radial-gradient(circle at top left, #1b2235, #0c0f17 40%);
+}
+
+.sidebar {
+  padding: 1rem;
+  border-right: 1px solid #1f2435;
+  overflow-y: auto;
+}
+
+.main {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.panel {
+  background: #11162a;
+  border: 1px solid #222a3f;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  color: #9db2ff;
+}
+
+input, textarea, button {
+  width: 100%;
+  margin-top: 0.25rem;
+  background: #0d1324;
+  border: 1px solid #2a3350;
+  border-radius: 8px;
+  color: #f5f6fa;
+  padding: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1b2340;
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.meta {
+  color: #98a3c7;
+  font-size: 0.85rem;
+}
+
+.pill {
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: lowercase;
+}
+
+.pill-pending { background: #39214a; }
+.pill-success { background: #1f3a29; }
+.pill-error { background: #3a1f1f; }
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.timeline {
+  min-height: 320px;
+}
+
+.mixer .faders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.fader {
+  background: #0c1021;
+  border: 1px solid #1e2744;
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.fader input[type="range"] {
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.transport {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.status {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #b8c0e0;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    grid-template-rows: auto auto auto;
+  }
+
+  .timeline {
+    display: none;
+  }
+}
